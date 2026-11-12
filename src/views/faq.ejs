@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ - TechStore Pro</title>
+</head>
+<body>
+    <%- include('partials/navbar') %>
+    <div class="container d-flex justify-content-center pb-5">
+        <div class="w-100" style="max-width: 700px;">
+            <h2 class="fw-bold mb-4 text-center" style="color: var(--primary-purple);"><i class="bi bi-question-circle"></i> Frequently Asked Questions</h2>
+            
+            <div class="card p-4 mb-3">
+                <h5 class="fw-bold text-light">How do I add a new product?</h5>
+                <p class="mb-0" style="color: var(--text-muted);">Simply click on "Add Product" in the navigation bar, fill in the product details, and click Save.</p>
+            </div>
+
+            <div class="card p-4 mb-3">
+                <h5 class="fw-bold text-light">What happens when stock is low?</h5>
+                <p class="mb-0" style="color: var(--text-muted);">The system automatically highlights the product status in Pink (Low Stock) or Charcoal (Out of Stock) to alert you.</p>
+            </div>
+
+            
+            <div class="card p-4 mb-3">
+                <h5 class="fw-bold text-light">Can I edit or delete an existing product?</h5>
+                <p class="mb-0" style="color: var(--text-muted);">Yes! On the dashboard, use the Pink button to edit details, or the Charcoal button to delete the item entirely.</p>
+            </div>
+
+            <div class="card p-4 mb-3">
+                <h5 class="fw-bold text-light">Is my inventory data secure?</h5>
+                <p class="mb-0" style="color: var(--text-muted);">Absolutely. The system uses local isolated storage environments to ensure your data remains private and secure.</p>
+            </div>
+
+            <div class="card p-4 mb-3">
+                <h5 class="fw-bold text-light">Will there be an export feature for reports?</h5>
+                <p class="mb-0" style="color: var(--text-muted);">Currently, you can monitor everything via the live dashboard. Excel and PDF export features are planned for the next major update.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <footer class="mt-auto py-4" style="background-color: var(--card-bg); border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="container text-center">
+            <h5 class="fw-bold mb-3" style="color: var(--primary-purple);">
+                <i class="bi bi-hexagon-fill me-2"></i>TechStore Pro
+            </h5>
+            <div class="d-flex justify-content-center gap-4 mb-3">
+                <a href="/" class="text-decoration-none" style="color: var(--text-muted);">Home</a>
+                <a href="/about" class="text-decoration-none" style="color: var(--text-muted);">About</a>
+                <a href="/faq" class="text-decoration-none" style="color: var(--text-muted);">FAQ</a>
+                <a href="/contact" class="text-decoration-none" style="color: var(--text-muted);">Contact</a>
+            </div>
+            <div class="d-flex justify-content-center gap-3 mb-3">
+                <a href="#" style="color: var(--text-muted); transition: color 0.3s;"><i class="bi bi-github fs-5"></i></a>
+                <a href="#" style="color: var(--text-muted); transition: color 0.3s;"><i class="bi bi-linkedin fs-5"></i></a>
+                <a href="#" style="color: var(--text-muted); transition: color 0.3s;"><i class="bi bi-envelope fs-5"></i></a>
+            </div>
+            <p class="mb-0" style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 TechStore Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    
+</body>
+</html>

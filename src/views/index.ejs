@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - TechStore Pro</title>
+</head>
+<body class="d-flex flex-column min-vh-100">
+    <%- include('partials/navbar') %>
+    
+    <div class="container flex-grow-1 pb-5">
+        
+        <div class="hero-banner text-center p-5 mb-5 shadow-sm">
+            <h1 class="fw-bold mb-3" style="color: var(--primary-purple);">
+                <i class="bi bi-box-seam"></i> Inventory Dashboard
+            </h1>
+            <p class="fs-5" style="color: var(--text-muted);">Manage your stock, track products, and scale your business effortlessly.</p>
+        </div>
+
+        
+        <div class="row mb-5 g-4">
+            
+            <div class="col-md-4">
+                <div class="card p-4 border-0 h-100" style="background-color: var(--card-bg); border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="mb-1 fw-medium" style="color: var(--text-muted);">Total Products</p>
+                            <h2 class="fw-bold mb-0" style="color: var(--text-main);"><%= stats.totalProducts %></h2>
+                        </div>
+                        <div class="p-3 rounded-circle" style="background-color: rgba(139, 92, 246, 0.1); color: var(--primary-purple);">
+                            <i class="bi bi-boxes fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            
+            <div class="col-md-4">
+                <div class="card p-4 border-0 h-100" style="background-color: var(--card-bg); border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="mb-1 fw-medium" style="color: var(--text-muted);">Total Inventory Value</p>
+                            <h2 class="fw-bold mb-0" style="color: var(--primary-purple);">$<%= stats.totalValue.toLocaleString() %></h2>
+                        </div>
+                        <div class="p-3 rounded-circle" style="background-color: rgba(255, 255, 255, 0.05); color: #10b981;">
+                            <i class="bi bi-cash-stack fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="col-md-4">
+                <div class="card p-4 border-0 h-100" style="background-color: var(--card-bg); border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.15);">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="mb-1 fw-medium" style="color: var(--text-muted);">Low Stock Alerts</p>
+                            <h2 class="fw-bold mb-0" style="color: var(--accent-pink);"><%= stats.lowStockCount %></h2>
+                        </div>
+                        <div class="p-3 rounded-circle" style="background-color: rgba(236, 72, 153, 0.1); color: var(--accent-pink);">
+                            <i class="bi bi-exclamation-triangle fs-3"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mb-4 align-items-center">
+            <div class="col-md-6">
+                <h3 class="fw-bold"><i class="bi bi-list-ul me-2"></i> Current Stock</h3>
+            </div>
+            <div class="col-md-6 d-flex justify-content-end gap-3">
+                <div class="input-group w-50 shadow-sm" style="border-radius: 8px; overflow: hidden;">
+                    <span class="input-group-text border-0" style="background-color: var(--card-bg); color: var(--text-muted);"><i class="bi bi-search"></i></span>
+                    <input type="text" id="searchInput" class="form-control border-0" style="background-color: var(--card-bg); color: var(--text-main);" placeholder="Search products...">
+                </div>
+                <a href="/add" class="btn btn-success fw-bold px-4"><i class="bi bi-plus-lg"></i> Add Item</a>
+            </div>
+        </div>
+
+        <div class="card border-0 mb-5">
+            <div class="card-body p-0 table-responsive">
+                <table class="table table-hover table-dark mb-0 align-middle text-center" id="productsTable">
+                    <thead>
+                        <tr style="border-bottom: 2px solid rgba(255,255,255,0.1);">
+                            <th class="py-3">ID</th>
+                            <th>Product Name</th>
+                            <th>Price</th>
+                            <th>Qty</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% products.forEach(product => { %>
+                            <tr style="border-bottom: 1px solid rgba(255,255,255,0.05);">
+                                <td style="color: var(--text-muted);">#<%= product.id %></td>
+                                <td class="fw-bold"><%= product.name %></td>
+                                <td class="fw-bold" style="color: var(--primary-purple);">$<%= product.price %></td>
+                                <td><span class="badge rounded-pill px-3 py-2" style="background-color: rgba(255,255,255,0.1); color: var(--text-main);"><%= product.quantity %></span></td>
+                                <td>
+                                    <% if(product.quantity == 0) { %>
+                                        <span class="badge rounded-pill px-3 py-2" style="background-color: var(--neutral-dark); color: var(--text-muted);"><i class="bi bi-slash-circle"></i> Out of Stock</span>
+                                    <% } else if(product.quantity <= 5) { %>
+                                        <span class="badge rounded-pill px-3 py-2" style="background-color: var(--accent-pink); color: white;"><i class="bi bi-exclamation-circle"></i> Low Stock</span>
+                                    <% } else { %>
+                                        <span class="badge rounded-pill px-3 py-2" style="background-color: var(--primary-purple); color: white;"><i class="bi bi-check2-circle"></i> Available</span>
+                                    <% } %>
+                                </td>
+                                <td>
+                                    <div class="btn-group shadow-sm">
+                                        <a href="/edit/<%= product.id %>" class="btn btn-sm btn-warning px-3"><i class="bi bi-pencil"></i></a>
+                                        <a href="/delete/<%= product.id %>" class="btn btn-sm btn-danger px-3"><i class="bi bi-trash"></i></a>
+                                    </div>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    
+    <footer class="mt-auto py-4" style="background-color: var(--card-bg); border-top: 1px solid rgba(255,255,255,0.05);">
+        <div class="container text-center">
+            <h5 class="fw-bold mb-3" style="color: var(--primary-purple);">
+                <i class="bi bi-hexagon-fill me-2"></i>TechStore Pro
+            </h5>
+            <div class="d-flex justify-content-center gap-4 mb-3">
+                <a href="/" class="text-decoration-none" style="color: var(--text-muted);">Home</a>
+                <a href="/about" class="text-decoration-none" style="color: var(--text-muted);">About</a>
+                <a href="/faq" class="text-decoration-none" style="color: var(--text-muted);">FAQ</a>
+                <a href="/contact" class="text-decoration-none" style="color: var(--text-muted);">Contact</a>
+            </div>
+            <div class="d-flex justify-content-center gap-3 mb-3">
+                <a href="#" style="color: var(--text-muted); transition: color 0.3s;"><i class="bi bi-github fs-5"></i></a>
+                <a href="#" style="color: var(--text-muted); transition: color 0.3s;"><i class="bi bi-linkedin fs-5"></i></a>
+                <a href="#" style="color: var(--text-muted); transition: color 0.3s;"><i class="bi bi-envelope fs-5"></i></a>
+            </div>
+            <p class="mb-0" style="color: var(--text-muted); font-size: 0.9rem;">&copy; 2026 TechStore Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            let filter = this.value.toLowerCase();
+            let rows = document.querySelectorAll('#productsTable tbody tr');
+            rows.forEach(row => {
+                let text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
